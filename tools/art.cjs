@@ -75,6 +75,8 @@ function exportScreens({index,neon}) {
   const original=c.fillText.bind(c);
   c.fillText=(str,...args)=>{
     if(/^\d+$/.test(str)) return;
+    // The watch draws the rotating greeting over the normal celebration too.
+    if(!neon && hellos.includes(str)) return;
     if(neon && greetings.includes(str)) {
       // Store only the small transparent greeting strips, including RTL shaping.
       for(const [i,text] of greetings.entries()) {

@@ -115,7 +115,10 @@ class Artwork {
         var yy = mono ? (party ? 320 : 277) : (party ? 426 : 337);
         var pitch = (w * (mono ? 1175 : 1575) + 5000) / 10000;
         number(dc, year, 4, cx, (h*yy+500)/1000, pitch, _years, YEARS);
-        if (party) { return; }
+        if (party) {
+            greeting(dc, mono ? w*355/1000 : w/2, h*(mono ? 115 : 255)/1000);
+            return;
+        }
 
         if (_digits == null) { _digits = new [10]; }
         var gap = mono ? 232 : 211;
@@ -136,6 +139,18 @@ class Artwork {
         }
     }
 
+    // Both designs share the greeting strips, one language every 3 seconds.
+    private function greeting(dc, x, y) {
+        var now = System.getTimer();
+        if (_greeting == null || now-_changed >= 3000 || now < _changed) {
+            _language = _greeting == null ? 0 : (_language + 1) % GREETINGS.size();
+            _changed = now;
+            _greeting = null;
+            _greeting = WatchUi.loadResource(GREETINGS[_language]);
+        }
+        centered(dc, _greeting, x, y);
+    }
+
     private function paintNeon(dc, year, seconds, mono, w, h) {
         var party = seconds == 0;
         scene(dc, party ? Rez.Drawables.NeonCelebration : Rez.Drawables.NeonSky);
@@ -145,14 +160,7 @@ class Artwork {
         var pitch = (unit * (mono ? 140 : 162) + 500) / 1000;
         number(dc, year, 4, w/2, (h*yy+500)/1000, pitch, _years, NEON_YEARS);
         if (party) {
-            var now = System.getTimer();
-            if (_greeting == null || now-_changed >= 3000 || now < _changed) {
-                _language = _greeting == null ? 0 : (_language + 1) % GREETINGS.size();
-                _changed = now;
-                _greeting = null;
-                _greeting = WatchUi.loadResource(GREETINGS[_language]);
-            }
-            centered(dc, _greeting, mono ? w*36/100 : w/2, mono ? h*16/100 : h/4);
+            greeting(dc, mono ? w*36/100 : w/2, mono ? h*16/100 : h/4);
             return;
         }
 

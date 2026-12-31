@@ -416,6 +416,8 @@ function scenery(p) {
   return canvas;
 }
 
+const hellos=['HAPPY NEW YEAR','שנה חדשה שמחה!','¡FELIZ AÑO NUEVO!','BONNE ANNÉE !','FROHES NEUES JAHR!','С НОВЫМ ГОДОМ!','SANA HILWA!'];
+
 function render(canvas,p,time,showQR=false,active=[]){
   const {w,h,shape,phoneW,phoneY}=p,{year,phase,units,seconds}=time;
   const mono=shape==='mono', compact=w<320, simple=p.type.includes('MIP');
@@ -465,9 +467,9 @@ function render(canvas,p,time,showQR=false,active=[]){
     for(let i=0;i<52;i++)dot(c,rng()*w,rng()*h,.58,'white');
   }
   if(!final){
-    const heading=party?'HAPPY NEW YEAR':mono?'NEW YEAR':'COUNTING DOWN TO';
+    const heading=party?hellos[Math.floor(Date.now()/3000)%hellos.length]:mono?'NEW YEAR':'COUNTING DOWN TO';
     const hy=mono?.115:party?.255:.19;
-    if(!mono){
+    if(!mono&&!party){
       c.fillStyle=gold;
       for(let x of [.173,.777]){
         c.fillRect(w*x,h*hy,w*.05,1);dot(c,(x<.5?.223:.777)*w,h*hy,Math.max(1,w*.004),gold);
