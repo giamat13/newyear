@@ -33,6 +33,8 @@ Open **New Year Countdown** from the watch's apps list. Keep it in the foregroun
 
 The timer, artwork and QR code work offline. The only requested permission is **Communications**. When you choose the phone action, the app displays the QR and, on supported devices connected by Bluetooth, asks Garmin Connect to send a notification. Accept the notification to open the website or scan the QR with a camera. See [Garmin's openWebPage documentation](https://developer.garmin.com/connect-iq/api-docs/Toybox/Communications.html#openWebPage-instance_function).
 
+## Privacy
+
 The watch app collects no personal data. Through a connected phone it sends anonymous usage events (app opened, design chosen, open at midnight, site sent to phone) with the watch model and a random install number; the server records the country and counts the events in Google Analytics. Opening the website takes you to an external page with its own privacy practices.
 
 ## Compatibility
