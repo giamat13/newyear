@@ -33,4 +33,45 @@
     <bitmap id="Big7" filename="Big7.png" dithering="none" automaticPalette="true" />
     <bitmap id="Big8" filename="Big8.png" dithering="none" automaticPalette="true" />
     <bitmap id="Big9" filename="Big9.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonPhone" filename="NeonPhone.png" dithering="none" />
+    <bitmap id="NeonSky" filename="NeonSky.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonFinalSky" filename="NeonFinalSky.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonGreeting0" filename="NeonGreeting0.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonGreeting1" filename="NeonGreeting1.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonGreeting2" filename="NeonGreeting2.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonGreeting3" filename="NeonGreeting3.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonGreeting4" filename="NeonGreeting4.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonGreeting5" filename="NeonGreeting5.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonGreeting6" filename="NeonGreeting6.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonCelebration" filename="NeonCelebration.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonYear0" filename="NeonYear0.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonYear1" filename="NeonYear1.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonYear2" filename="NeonYear2.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonYear3" filename="NeonYear3.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonYear4" filename="NeonYear4.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonYear5" filename="NeonYear5.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonYear6" filename="NeonYear6.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonYear7" filename="NeonYear7.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonYear8" filename="NeonYear8.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonYear9" filename="NeonYear9.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonTick0" filename="NeonTick0.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonTick1" filename="NeonTick1.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonTick2" filename="NeonTick2.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonTick3" filename="NeonTick3.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonTick4" filename="NeonTick4.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonTick5" filename="NeonTick5.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonTick6" filename="NeonTick6.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonTick7" filename="NeonTick7.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonTick8" filename="NeonTick8.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonTick9" filename="NeonTick9.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonBig0" filename="NeonBig0.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonBig1" filename="NeonBig1.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonBig2" filename="NeonBig2.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonBig3" filename="NeonBig3.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonBig4" filename="NeonBig4.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonBig5" filename="NeonBig5.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonBig6" filename="NeonBig6.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonBig7" filename="NeonBig7.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonBig8" filename="NeonBig8.png" dithering="none" automaticPalette="true" />
+    <bitmap id="NeonBig9" filename="NeonBig9.png" dithering="none" automaticPalette="true" />
 </drawables>

@@ -1,0 +1,8 @@
+<settings>
+    <setting propertyKey="@Properties.design" title="@Strings.DesignTitle">
+        <settingConfig type="list">
+            <listEntry value="0">@Strings.DesignNormal</listEntry>
+            <listEntry value="1">@Strings.Design2026</listEntry>
+        </settingConfig>
+    </setting>
+</settings>

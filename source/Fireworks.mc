@@ -4,6 +4,7 @@ using Toybox.System;
 
 // Integer trajectories. A bounded pool keeps dragging cheap on older devices.
 class Fireworks {
+    const COLORS = [0xffdf36, 0xff679e, 0x13f6ff, 0xed65ff, 0xb6ff70, 0xffffff, 0xff984c];
     const DX = [100,97,87,71,50,26,0,-26,-50,-71,-87,-97,-100,-97,-87,-71,-50,-26,0,26,50,71,87,97];
     const DY = [0,26,50,71,87,97,100,97,87,71,50,26,0,-26,-50,-71,-87,-97,-100,-97,-87,-71,-50,-26];
     private var _pool = new [4];
@@ -18,7 +19,30 @@ class Fireworks {
         for (var i=0; i<_pool.size(); ++i) { _pool[i]=null; }
     }
 
-    function draw(dc, mono) {
+    function confetti(dc, now) {
+        var w = dc.getWidth();
+        var h = dc.getHeight();
+        var size = w >= 320 ? 4 : 2;
+        for (var i=0; i<28; ++i) {
+            var x = w*((i*37+7)%100)/100;
+            var y = h*((now/(3+i%3)+i*163)%1000)/1000;
+            if (x>w/6 && x<w*5/6 && y>h/5 && y<h*89/100) { continue; }
+            dc.setColor(COLORS[i%7], Graphics.COLOR_TRANSPARENT);
+            dc.fillRectangle(x, y, size, size*2);
+        }
+        for (var n=0; n<4; ++n) {
+            var bx = w*(n%2 == 0 ? 9 : 91)/100;
+            var by = h - h*((now/7+n*257)%1000)/1000;
+            var r = w/26;
+            dc.setColor(COLORS[n], Graphics.COLOR_TRANSPARENT);
+            dc.drawLine(bx, by, bx+size, by+2*r);
+            dc.fillCircle(bx, by, r);
+            dc.setColor(Graphics.COLOR_WHITE, Graphics.COLOR_TRANSPARENT);
+            dc.fillCircle(bx-r/3, by-r/3, size/2);
+        }
+    }
+
+    function draw(dc, mono, neon) {
         var now = System.getTimer();
         var alive = false;
         var high = dc.getWidth() >= 320;
@@ -36,6 +60,7 @@ class Fireworks {
             var size = b[3]*t*(200-t)/10000;
             var fall = b[3]*t*t/31000;
             var trail = mono ? 0xffffff : (b[4] ? 0x548aff : 0xffaa38);
+            if (neon && !mono) { trail = COLORS[b[5]%7]; }
             if (high && t > 72) { trail = b[4] ? 0x16468a : 0xa94912; }
             for (var j=0; j<24; ++j) {
                 if (t>80 && j%3 == 0) { continue; }

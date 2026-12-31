@@ -20,6 +20,10 @@ class NewYearDelegate extends WatchUi.BehaviorDelegate {
 
     function onKey(event) {
         var key = event.getKey();
+        if (key == WatchUi.KEY_UP) {
+            Design.open();
+            return true;
+        }
         if (key == WatchUi.KEY_ENTER) {
             _view.launch();
             return true;
@@ -33,6 +37,11 @@ class NewYearDelegate extends WatchUi.BehaviorDelegate {
 
     function onTap(event) {
         _view.tap(event.getCoordinates());
+        return true;
+    }
+
+    function onHold(event) {
+        Design.open();
         return true;
     }
 

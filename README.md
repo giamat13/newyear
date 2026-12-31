@@ -5,8 +5,20 @@ Count down to local midnight, tap the sky to launch fireworks, and share the cel
 | Countdown | Final ten seconds | January 1 | Open on phone |
 | :---: | :---: | :---: | :---: |
 | ![Winter village and live timer](docs/countdown.png) | ![Seven seconds left](docs/seconds.png) | ![Happy New Year](docs/midnight.png) | ![Scannable QR code](docs/phone.png) |
+| ![2026 Hebrew countdown](docs/2026-countdown.png) | ![2026 final seconds](docs/2026-seconds.png) | ![2026 celebration](docs/2026-midnight.png) | ![2026 QR code](docs/2026-phone.png) |
 
-*Design previews from [the interactive HTML mockup](preview/index.html). Download and open that file locally to compare 21 display layouts or replay midnight. The simulator controls around the watch belong to the preview.*
+*Design previews from the interactive HTML mockup. Download both [normal](preview/index.html) and [2026](preview/2026.html) to the same folder and open either file locally. Use the gear to switch designs, compare 21 display layouts or replay midnight.*
+
+## Choose a design
+
+Change **Design** in the Connect IQ app settings, or press **UP** or hold the watch screen to choose on the watch. An asterisk marks the saved choice.
+
+| Setting | Appearance | Phone link and QR |
+| --- | --- | --- |
+| `normal` (default) | Snowy mountain village, gold numerals and English labels | [New Year](https://newyear.giamat13.com/) |
+| `2026` | Neon sky, Hebrew countdown, confetti and rotating greetings | [2026 edition](https://2026.newyear.giamat13.com/) |
+
+Both designs use the same live clock. The name `2026` refers to the visual edition. The target year advances automatically.
 
 ## Using the watch app
 
@@ -64,8 +76,8 @@ monkeyc -f monkey.jungle -y /path/to/developer_key.der -r -e -o bin/NewYear.iq
 
 - `source/` contains the calendar, input handling, resource loading and particle animation.
 - `tests/` checks the final seconds, January rollover, leap years, bitmap bounds and scene transitions.
-- `preview/index.html` contains the original browser design and embedded winter landscape. The landscape was generated for this project with OpenAI image generation.
-- `art/` contains the generated watch bitmaps. Only the relevant resource set is compiled for each target.
+- `preview/index.html` and `preview/2026.html` contain the two browser designs. The winter landscape was generated for this project with OpenAI image generation.
+- `art/` contains both sets of watch bitmaps, including pre-rendered Hebrew text. Each build includes the matching display size. Only the selected design is loaded into memory.
 - `npm ci && npm test` checks every image set and decodes every QR code. GitHub Actions runs these checks without a signing key.
 - `npm run art` rebuilds the artwork and Jungle mappings from the preview using Chrome. Set `CHROME_PATH` if needed. Chrome and the available fonts can affect rendering. Review image changes before committing.
 - `node tools/devices.cjs /path/to/ConnectIQ/Devices` refreshes the watch list from installed SDK profiles.

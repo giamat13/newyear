@@ -72,5 +72,26 @@ function artworkTransitions(logger) {
     }
     art.phone(dc);
     art.paint(dc, 2028, 120, mono);
+    art.setDesign(true);
+    art.paint(dc, 2028, 365*86400+11, mono);
+    art.phone(dc);
+    for (var k=10; k>=0; --k) {
+        art.paint(dc, 2028, k, mono);
+    }
+    art.setDesign(false);
+    art.paint(dc, 2028, 365*86400+11, mono);
+    return true;
+}
+
+(:test)
+function designSelection(logger) {
+    var original = Design.isNeon();
+    Design.save(true);
+    var neon = Design.url(Design.isNeon());
+    Design.save(false);
+    var normal = Design.url(Design.isNeon());
+    Design.save(original);
+    Test.assertEqual("https://2026.newyear.giamat13.com/", neon);
+    Test.assertEqual("https://newyear.giamat13.com/", normal);
     return true;
 }

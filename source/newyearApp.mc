@@ -2,12 +2,19 @@ using Toybox.Application;
 using Toybox.WatchUi;
 
 class NewYearApp extends Application.AppBase {
+    private var _view;
     function initialize() {
         AppBase.initialize();
     }
 
     function getInitialView() {
-        var view = new NewYearView();
-        return [view, new NewYearDelegate(view)];
+        _view = new NewYearView();
+        return [_view, new NewYearDelegate(_view)];
+    }
+
+    function onSettingsChanged() {
+        if (_view != null) {
+            _view.refreshDesign();
+        }
     }
 }

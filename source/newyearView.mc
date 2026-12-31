@@ -11,6 +11,7 @@ class NewYearView extends WatchUi.View {
     private var _timer = new Timer.Timer();
     private var _w, _h, _mono;
     private var _qr = false;
+    private var _neon = false;
     private var _active = false;
     private var _previous = -1;
     private var _auto = 0;
@@ -28,9 +29,22 @@ class NewYearView extends WatchUi.View {
     }
 
     function onShow() {
+        refreshDesign();
         _previous = -1;
         _clock.update();
-        schedule(250);
+        schedule(_qr ? 0 : 250);
+    }
+
+    function refreshDesign() {
+        var next = Design.isNeon();
+        if (_neon != next) {
+            _neon = next;
+            _art.setDesign(next);
+            _fx.clear();
+            _active = false;
+            _previous = -1;
+            WatchUi.requestUpdate();
+        }
     }
 
     function onHide() {
@@ -65,7 +79,7 @@ class NewYearView extends WatchUi.View {
         // A paired phone still needs the user's approval. The QR works offline.
         if ((Communications has :openWebPage) && System.getDeviceSettings().phoneConnected) {
             try {
-                Communications.openWebPage("https://newyear.giamat13.com/", null, null);
+                Communications.openWebPage(Design.url(_neon), null, null);
             } catch (e) {
                 // A lost Bluetooth link should not interrupt the QR screen.
             }
@@ -90,7 +104,8 @@ class NewYearView extends WatchUi.View {
     function tap(xy) {
         if (dismiss()) { return; }
         var half = _w * (_w < 200 ? 28 : 25) / 100;
-        var delta = xy[1] - _h*(_mono ? 815 : 862)/1000;
+        var center = _neon ? (_mono ? 832 : 821) : (_mono ? 815 : 862);
+        var delta = xy[1] - _h*center/1000;
         if (xy[0] >= _w/2-half && xy[0] <= _w/2+half && delta >= -_h/11 && delta <= _h/11) {
             phone();
         } else {
@@ -129,7 +144,10 @@ class NewYearView extends WatchUi.View {
         }
         _previous = seconds;
         _art.paint(dc, _clock.year, seconds, _mono);
-        _active = _fx.draw(dc, _mono);
+        if (_neon && seconds == 0 && !_mono) {
+            _fx.confetti(dc, now);
+        }
+        _active = _fx.draw(dc, _mono, _neon);
         schedule(_active ? (_w >= 320 ? 66 : 100) : 250);
     }
 }

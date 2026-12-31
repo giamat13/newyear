@@ -140,6 +140,22 @@ dialog,.bar {background:#14112f}
   #help {max-width:95vw}
 }
 @media(max-width:365px){.modes button svg {display:none}h1 svg {width:20px}}
+#settings {border:1px solid var(--edge);width:42px;height:42px;flex-shrink:0}
+#designDialog {width:min(340px,90vw);padding:20px}
+#designDialog h2 {display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+#designDialog h2 button {height:34px;width:34px;border:1px solid var(--edge)}
+#designDialog [data-design] {display:flex;width:100%;gap:12px;justify-content:start;
+  padding:10px 14px;border:1px solid var(--edge);border-radius:15px;margin:8px 0;font-weight:600}
+#designDialog [aria-pressed=true] {border-color:var(--gold);color:var(--gold)}
+#designDialog [aria-pressed=true]::after {content:"✓";margin-inline-start:auto}
+#designDialog [data-design]::before {content:"";width:34px;height:34px;border-radius:50%;
+  background:linear-gradient(160deg,#030828 22%,#114fa4 62%,#a8dafa 64%,#182c5a 77%,#efae3d)}
+#designDialog [data-design="2026"]::before {background:linear-gradient(120deg,#cf0fea,#5c2f9a,#13e5ed)}
+@media(max-width:890px){.tag{display:none}}
+@media(max-width:640px){#compare span{display:none}#compare {padding:0;width:42px}}
+@media(max-width:540px){#settings,#compare {width:36px;height:36px}}
+@media(max-width:415px){header{gap:5px;padding-inline:10px}h1{font-size:15px}h1 svg{display:none}}
+@media(max-width:355px){header button,#compare,#expand,#sound,#settings {width:31px;height:31px}h1{font-size:14px}}
 </style>
 
 
@@ -165,6 +181,9 @@ dialog,.bar {background:#14112f}
     </button>
     <button id="sound" aria-pressed="false" aria-label="הפעלת צלילים" title="הפעלת צלילים">
       <svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z"/><path class="muted" d="m16 10 5 5m-5 0 5-5"/><path class="waves" d="M16 9q3 3 0 6m3-9q6 6 0 12"/></svg>
+    </button>
+    <button id="settings" aria-haspopup="dialog" aria-label="הגדרות" title="הגדרות">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3.3"/><path d="M9.5 4.5 10 2h4l.5 2.5 2.1 1.3 2.4-.9 2 3.5-1.9 1.8v3.6l1.9 1.8-2 3.5-2.4-.9-2.1 1.3L14 22h-4l-.5-2.5-2.1-1.3-2.4.9-2-3.5 1.9-1.8v-3.6L3 8.4l2-3.5 2.4.9Z"/></svg>
     </button>
     <button id="expand" aria-label="מסך מלא" title="מסך מלא">
       <svg viewBox="0 0 24 24"><path d="M3 9V4q0-1 1-1h5m6 0h5q1 0 1 1v5m0 6v5q0 1-1 1h-5M9 21H4q-1 0-1-1v-5"/></svg>
@@ -200,6 +219,11 @@ dialog,.bar {background:#14112f}
     <span class="sr" id="status" role="timer"></span>
   </main>
   <a id="google" href="https://share.google/zZoP3mwDsx92i8BXk" target="_blank" rel="noopener noreferrer">לחגיגות של גוגל<svg viewBox="0 0 24 24"><path d="M16 8 5 19m0-9v9h9M8 5h11v11"/></svg></a>
+  <dialog id="designDialog" aria-labelledby="designTitle">
+    <h2 id="designTitle">עיצוב<button id="closeDesign" aria-label="סגירה">×</button></h2>
+    <button data-design="normal" aria-pressed="false">normal</button>
+    <button data-design="2026" aria-pressed="true">2026</button>
+  </dialog>
   <dialog id="displays" aria-labelledby="gallery-title">
     <div class="bar"><h2 id="gallery-title">כל המסכים</h2><button id="close" aria-label="סגירה"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>
     <div id="gallery"></div>
@@ -708,6 +732,18 @@ modes.forEach(button=>button.onclick=()=>{
   mode=button.dataset.mode;deadline=performance.now()+10000;
   showingCode=false;bursts.length=0;lastBurst=0;partyStart=null;controls();
 });
+const designDialog=$('designDialog');
+$('settings').onclick=()=>designDialog.showModal();
+$('closeDesign').onclick=()=>designDialog.close();
+designDialog.onclick=e=>{if(e.target===designDialog)designDialog.close()};
+for(const button of designDialog.querySelectorAll('[data-design]')){
+  button.onclick=()=>{
+    if(button.getAttribute('aria-pressed')==='true'){designDialog.close();return}
+    const next=new URL(button.dataset.design==='2026'?'2026.html':'index.html',location.href);
+    next.search=new URLSearchParams({watch:index,mode,qr:Number(showingCode)});
+    location.assign(next);
+  };
+}
 $('expand').hidden=!document.fullscreenEnabled;
 $('expand').onclick=()=>document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen();
 document.onfullscreenchange=()=>{
@@ -717,7 +753,7 @@ document.onfullscreenchange=()=>{
     'M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6':'M3 9V3h6m6 0h6v6m0 6v6h-6M9 21H3v-6');
 };
 document.addEventListener('keydown',e=>{
-  if(gallery.open||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
+  if(gallery.open||designDialog.open||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;
   if(e.key==='ArrowLeft')choose(index-1);
   if(e.key==='ArrowRight')choose(index+1);
   if((e.key==='Escape'||e.key==='Backspace')&&showingCode){e.preventDefault();toggleQR()}
@@ -760,7 +796,12 @@ window.addEventListener('pointermove',e=>{
 window.addEventListener('resize',stars);
 stars();
 qr.decode().then(()=>{
-  choose(0);
+  const params=new URLSearchParams(location.search);
+  const watch=Number(params.get('watch'));
+  if(['party','final'].includes(params.get('mode')))mode=params.get('mode');
+  if(mode==='final')deadline=performance.now()+10000;
+  showingCode=params.get('qr')==='1';
+  choose(Number.isInteger(watch)&&watch>=0&&watch<profiles.length?watch:0);
   requestAnimationFrame(tick);
 });
 
