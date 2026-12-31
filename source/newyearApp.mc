@@ -7,6 +7,10 @@ class NewYearApp extends Application.AppBase {
         AppBase.initialize();
     }
 
+    function onStart(state) {
+        Telemetry.send("open");
+    }
+
     function getInitialView() {
         _view = new NewYearView();
         return [_view, new NewYearDelegate(_view)];

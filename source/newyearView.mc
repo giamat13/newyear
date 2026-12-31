@@ -1,6 +1,8 @@
 using Toybox.Communications;
 using Toybox.Math;
 using Toybox.System;
+using Toybox.Time;
+using Toybox.Time.Gregorian;
 using Toybox.Timer;
 using Toybox.WatchUi;
 
@@ -17,6 +19,7 @@ class NewYearView extends WatchUi.View {
     private var _auto = 0;
     private var _drag = 0;
     private var _interval = 0;
+    private var _counted = false;
 
     function initialize() {
         View.initialize();
@@ -76,10 +79,11 @@ class NewYearView extends WatchUi.View {
         _fx.clear();
         schedule(0);
         WatchUi.requestUpdate();
+        Telemetry.send("phone");
         // A paired phone still needs the user's approval. The QR works offline.
         if ((Communications has :openWebPage) && System.getDeviceSettings().phoneConnected) {
             try {
-                Communications.openWebPage(Design.url(_neon), null, null);
+                Communications.openWebPage(Design.url(_neon) + "?ref=garmin", null, null);
             } catch (e) {
                 // A lost Bluetooth link should not interrupt the QR screen.
             }
@@ -141,6 +145,12 @@ class NewYearView extends WatchUi.View {
             _auto = now;
             _fx.burst(_w*(Math.rand()%2 == 0 ? 18 : 82)/100,
                       _h*(15+Math.rand()%49)/100, _w*(12+Math.rand()%11)/100, Math.rand()%3 == 0);
+        }
+        if (seconds == 0 && !_counted) {
+            // Count only those here as the year turned, not later visits on January 1.
+            _counted = true;
+            var t = Gregorian.info(Time.now(), Time.FORMAT_SHORT);
+            if (t.month == 1 && t.day == 1 && t.hour == 0 && t.min == 0) { Telemetry.send("midnight"); }
         }
         _previous = seconds;
         _art.paint(dc, _clock.year, seconds, _mono);

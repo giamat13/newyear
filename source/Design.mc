@@ -18,6 +18,7 @@ module Design {
             Application.getApp().setProperty("design", value);
         }
         Application.getApp().onSettingsChanged();
+        Telemetry.send("design");
     }
 
     function url(neon) {
