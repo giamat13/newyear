@@ -1,0 +1,14 @@
+{
+  "name": "newyear-watch-art",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "art": "node tools/art.cjs",
+    "test": "node tools/check.cjs"
+  },
+  "devDependencies": {
+    "jsqr": "1.4.0",
+    "playwright-core": "1.66.1",
+    "pngjs": "7.0.0"
+  }
+}

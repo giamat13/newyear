@@ -1,0 +1,26 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "New Year | Fenix 8 (47 mm)",
+      "type": "monkeyc",
+      "request": "launch",
+      "device": "fenix847mm",
+      "stopAtLaunch": false
+    },
+    {
+      "name": "New Year | Choose watch",
+      "type": "monkeyc",
+      "request": "launch",
+      "device": "${command:GetTargetDevice}",
+      "stopAtLaunch": false
+    },
+    {
+      "name": "New Year | Run tests",
+      "type": "monkeyc",
+      "request": "launch",
+      "device": "${command:GetTargetDevice}",
+      "runTests": true
+    }
+  ]
+}

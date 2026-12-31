@@ -1,0 +1,27 @@
+project.manifest = manifest.xml
+base.sourcePath = source;tests
+
+round-454x454.resourcePath = $(round-454x454.resourcePath);art/round-454x454
+rectangle-320x360.resourcePath = $(rectangle-320x360.resourcePath);art/rectangle-320x360
+round-260x260.resourcePath = $(round-260x260.resourcePath);art/round-260x260
+semioctagon-176x176.resourcePath = $(semioctagon-176x176.resourcePath);art/semioctagon-176x176
+semiround-215x180.resourcePath = $(semiround-215x180.resourcePath);art/semiround-215x180
+rectangle-448x486.resourcePath = $(rectangle-448x486.resourcePath);art/rectangle-448x486
+round-416x416.resourcePath = $(round-416x416.resourcePath);art/round-416x416
+round-390x390.resourcePath = $(round-390x390.resourcePath);art/round-390x390
+round-360x360.resourcePath = $(round-360x360.resourcePath);art/round-360x360
+round-466x466.resourcePath = $(round-466x466.resourcePath);art/round-466x466
+rectangle-240x240.resourcePath = $(rectangle-240x240.resourcePath);art/rectangle-240x240
+round-280x280.resourcePath = $(round-280x280.resourcePath);art/round-280x280
+round-240x240.resourcePath = $(round-240x240.resourcePath);art/round-240x240
+round-218x218.resourcePath = $(round-218x218.resourcePath);art/round-218x218
+fenix3.resourcePath = $(base.resourcePath);art/round-218x218-16
+fenix3_hr.resourcePath = $(base.resourcePath);art/round-218x218-16
+d2bravo.resourcePath = $(base.resourcePath);art/round-218x218-16
+d2bravo_titanium.resourcePath = $(base.resourcePath);art/round-218x218-16
+round-208x208.resourcePath = $(round-208x208.resourcePath);art/round-208x208
+semioctagon-163x156.resourcePath = $(semioctagon-163x156.resourcePath);art/semioctagon-163x156
+semioctagon-166x166.resourcePath = $(semioctagon-166x166.resourcePath);art/semioctagon-166x166
+rectangle-148x205.resourcePath = $(rectangle-148x205.resourcePath);art/rectangle-148x205
+rectangle-205x148.resourcePath = $(rectangle-205x148.resourcePath);art/rectangle-205x148
+fr920xt.resourcePath = $(base.resourcePath);art/rectangle-205x148-16

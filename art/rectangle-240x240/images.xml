@@ -1,0 +1,36 @@
+<drawables>
+    <bitmap id="Phone" filename="Phone.png" dithering="none" />
+    <bitmap id="Sky" filename="Sky.png" dithering="none" automaticPalette="true" />
+    <bitmap id="FinalSky" filename="FinalSky.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Celebration" filename="Celebration.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Year0" filename="Year0.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Year1" filename="Year1.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Year2" filename="Year2.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Year3" filename="Year3.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Year4" filename="Year4.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Year5" filename="Year5.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Year6" filename="Year6.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Year7" filename="Year7.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Year8" filename="Year8.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Year9" filename="Year9.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Tick0" filename="Tick0.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Tick1" filename="Tick1.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Tick2" filename="Tick2.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Tick3" filename="Tick3.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Tick4" filename="Tick4.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Tick5" filename="Tick5.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Tick6" filename="Tick6.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Tick7" filename="Tick7.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Tick8" filename="Tick8.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Tick9" filename="Tick9.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Big0" filename="Big0.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Big1" filename="Big1.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Big2" filename="Big2.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Big3" filename="Big3.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Big4" filename="Big4.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Big5" filename="Big5.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Big6" filename="Big6.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Big7" filename="Big7.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Big8" filename="Big8.png" dithering="none" automaticPalette="true" />
+    <bitmap id="Big9" filename="Big9.png" dithering="none" automaticPalette="true" />
+</drawables>
