@@ -1,7 +1,7 @@
 {
   "name": "newyear-watch-art",
   "private": true,
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "scripts": {
     "art": "node tools/art.cjs",
     "test": "node tools/check.cjs"

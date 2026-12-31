@@ -84,4 +84,4 @@ monkeyc -f monkey.jungle -y /path/to/developer_key.der -r -e -o bin/NewYear.iq
 
 ## License
 
-[MIT](LICENSE) © 2026 GIAMAT13. This independent project is unaffiliated with Garmin.
+[MIT with Connect IQ Store restriction](LICENSE) © 2026 GIAMAT13. This independent project is unaffiliated with Garmin.
